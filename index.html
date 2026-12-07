@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12452f">
+<title>KYLCA | Official Portal</title>
+<meta name="description" content="Kaduna Youth Leadership and Civic Action - A flagship initiative of Vision Movement.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+ --green:#12452f;
+ --dark:#092d20;
+ --gold:#d6ad55;
+ --light:#f4f7f4;
+ --white:#ffffff;
+ --text:#24342a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--light);
+ color:var(--text);
+}
+header{
+ background:var(--green);
+ color:white;
+ padding:20px;
+}
+.brand{font-size:28px;font-weight:bold;letter-spacing:2px}
+.brand span{color:var(--gold)}
+header p{font-size:12px;color:#e8d8a9}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+nav button{
+ background:transparent;color:white;
+ border:1px solid #ffffff40;
+ padding:9px 12px;border-radius:5px;
+}
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:6px;
+ padding:12px 17px;
+ background:var(--gold);
+ color:#14291c;
+ font-weight:bold;
+}
+button:disabled{opacity:.5}
+.secondary{background:#e6eee7;color:var(--green)}
+.hero{
+ padding:65px 7%;
+ background:linear-gradient(130deg,var(--dark),#26704b);
+ color:white;
+}
+.hero h1{font-size:clamp(32px,6vw,52px);max-width:700px}
+.hero p{line-height:1.8;max-width:650px}
+.gold{color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:20px}
+section{margin:35px 0;scroll-margin-top:15px}
+h2,h3{color:var(--green)}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:10px;
+ box-shadow:0 3px 15px #0000000b;
+ margin-bottom:15px;
+}
+input,select,textarea{
+ display:block;width:100%;
+ padding:12px;margin:8px 0 15px;
+ border:1px solid #d5ded6;
+ border-radius:6px;font-size:15px;
+ background:white;
+}
+textarea{min-height:100px}
+label{font-weight:bold;font-size:13px}
+.small{font-size:12px;color:#68766b;line-height:1.6}
+.hidden{display:none!important}
+.notice{padding:13px;background:#eaf2eb;border-radius:6px}
+#message{padding:12px;text-align:center}
+footer{
+ background:var(--dark);color:white;
+ padding:35px 15px;text-align:center;
+ margin-top:40px;
+}
+footer p{color:#dce8df}
+.stat strong{font-size:28px;color:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.item{padding:12px 0;border-bottom:1px solid #ddd}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">KYLCA<span>.</span></div>
+ <p>KADUNA YOUTH LEADERSHIP & CIVIC ACTION</p>
+ <nav>
+  <button onclick="go('home')">Home</button>
+  <button onclick="go('about')">About</button>
+  <button onclick="go('opportunities')">Opportunities</button>
+  <button onclick="go('events')">Events</button>
+  <button onclick="go('join')">Join Us</button>
+  <button onclick="go('login')">Login</button>
+  <button onclick="openFounder()">Founder</button>
+ </nav>
+</header>
+
+<div id="message" class="hidden"></div>
+
+<div class="hero" id="home">
+ <p class="gold">ONE GENERATION. ONE VOICE. A BETTER KADUNA.</p>
+ <h1>Building a New Generation of Responsible Leaders.</h1>
+ <p>
+  Connecting young people across Kaduna State through
+  leadership development, civic participation,
+  innovation and community action.
+ </p>
+ <button onclick="go('join')">BECOME A MEMBER</button>
+ <button class="secondary" onclick="go('about')">LEARN MORE</button>
+</div>
+
+<main>
+
+<section id="about">
+ <h2>About KYLCA</h2>
+ <p>
+ Kaduna Youth Leadership & Civic Action (KYLCA) is a
+ flagship initiative of Vision Movement, dedicated to
+ developing responsible young leaders and promoting
+ inclusive civic participation across Kaduna State.
+ </p>
+ <div class="grid">
+  <div class="card">
+   <h3>Our Vision</h3>
+   <p>A Kaduna State where young people are informed,
+   empowered and actively involved in community development.</p>
+  </div>
+  <div class="card">
+   <h3>Our Mission</h3>
+   <p>To develop youth leadership, encourage civic participation
+   and support practical community solutions.</p>
+  </div>
+  <div class="card">
+   <h3>Our Values</h3>
+   <p>Unity, integrity, inclusion, accountability,
+   peaceful coexistence and service.</p>
+  </div>
+ </div>
+</section>
+
+<section id="join">
+ <div class="card">
+  <h2>Membership Registration</h2>
+  <p>Register to become part of the KYLCA community.</p>
+  <form id="registerForm">
+   <label>Full Name</label>
+   <input name="name" required maxlength="100">
+
+   <label>Email Address</label>
+   <input name="email" type="email" required>
+
+   <label>Phone Number</label>
+   <input name="phone" required maxlength="30">
+
+   <label>Local Government Area</label>
+   <select name="lga" required>
+    <option value="">Select LGA</option>
+    <option>Birnin Gwari</option>
+    <option>Chikun</option>
+    <option>Giwa</option>
+    <option>Igabi</option>
+    <option>Ikara</option>
+    <option>Jaba</option>
+    <option>Jema'a</option>
+    <option>Kachia</option>
+    <option>Kaduna North</option>
+    <option>Kaduna South</option>
+    <option>Kagarko</option>
+    <option>Kajuru</option>
+    <option>Kaura</option>
+    <option>Kauru</option>
+    <option>Kubau</option>
+    <option>Kudan</option>
+    <option>Lere</option>
+    <option>Makarfi</option>
+    <option>Sanga</option>
+    <option>Sabon Gari</option>
+    <option>Soba</option>
+    <option>Zangon Kataf</option>
+    <option>Zaria</option>
+   </select>
+
+   <label>Area of Interest</label>
+   <select name="interest">
+    <option>Leadership</option>
+    <option>Governance</option>
+    <option>Education</option>
+    <option>Community Development</option>
+    <option>Technology</option>
+    <option>Entrepreneurship</option>
+    <option>Peacebuilding</option>
+   </select>
+
+   <label>Create Password</label>
+   <input name="password" type="password" minlength="8" required>
+
+   <label>
+    <input type="checkbox" required style="width:auto;display:inline">
+    I agree to the KYLCA membership terms.
+   </label>
+   <button type="submit">SUBMIT APPLICATION</button>
+  </form>
+  <p class="small">Applications are subject to founder approval.</p>
+ </div>
+</section>
+
+<section id="login">
+ <div class="card">
+  <h2>Member Login</h2>
+  <form id="loginForm">
+   <label>Email</label>
+   <input name="email" type="email" required>
+   <label>Password</label>
+   <input name="password" type="password" required>
+   <button type="submit">LOGIN</button>
+  </form>
+  <button class="secondary" onclick="resetPassword()">Forgot Password?</button>
+ </div>
+</section>
+
+<section id="member" class="hidden">
+ <div class="card">
+  <h2>Member Dashboard</h2>
+  <div id="memberInfo"></div>
+  <button class="secondary" onclick="signOut()">LOG OUT</button>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h3>Community Voice</h3>
+   <form id="reportForm">
+    <label>Community</label>
+    <input name="community" required>
+    <label>LGA</label>
+    <input name="lga" required>
+    <label>Category</label>
+    <select name="category">
+     <option>Education</option>
+     <option>Roads</option>
+     <option>Water</option>
+     <option>Healthcare</option>
+     <option>Employment</option>
+     <option>Environment</option>
+     <option>Other</option>
+    </select>
+    <label>Describe the challenge</label>
+    <textarea name="description" required maxlength="1500"></textarea>
+    <button>SUBMIT REPORT</button>
+   </form>
+  </div>
+
+  <div class="card">
+   <h3>Youth Ideas Bank</h3>
+   <form id="ideaForm">
+    <label>Proposal Title</label>
+    <input name="title" required>
+    <label>Area</label>
+    <select name="area">
+     <option>Education</option>
+     <option>Governance</option>
+     <option>Employment</option>
+     <option>Peacebuilding</option>
+     <option>Technology</option>
+     <option>Health</option>
+     <option>Other</option>
+    </select>
+    <label>Explain Your Idea</label>
+    <textarea name="description" required maxlength="2000"></textarea>
+    <button>SUBMIT IDEA</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section id="opportunities">
+ <h2>Youth Opportunities</h2>
+ <div id="opportunityList" class="grid">
+  <p>Loading opportunities...</p>
+ </div>
+</section>
+
+<section id="events">
+ <h2>Upcoming Events</h2>
+ <div id="eventList" class="grid">
+  <p>Loading events...</p>
+ </div>
+</section>
+
+<section id="announcements">
+ <h2>Announcements</h2>
+ <div id="announcementList"></div>
+</section>
+
+<section id="founder" class="hidden">
+ <div class="card">
+  <h2>Founder Administration Dashboard</h2>
+  <p>Restricted to the founder's authorized account.</p>
+  <div class="grid">
+   <div class="card stat">
+    <strong id="totalMembers">0</strong>
+    <p>Members</p>
+   </div>
+   <div class="card stat">
+    <strong id="pendingMembers">0</strong>
+    <p>Pending</p>
+   </div>
+   <div class="card stat">
+    <strong id="totalReports">0</strong>
+    <p>Reports</p>
+   </div>
+   <div class="card stat">
+    <strong id="totalIdeas">0</strong>
+    <p>Youth Ideas</p>
+   </div>
+  </div>
+  <button onclick="loadAdmin()">REFRESH</button>
+  <button class="secondary" onclick="signOut()">LOG OUT</button>
+ </div>
+
+ <div class="card">
+  <h3>Membership Applications</h3>
+  <div id="adminMembers">Loading...</div>
+ </div>
+
+ <div class="card">
+  <h3>Community Reports</h3>
+  <div id="adminReports"></div>
+ </div>
+
+ <div class="card">
+  <h3>Youth Ideas</h3>
+  <div id="adminIdeas"></div>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h3>Publish Opportunity</h3>
+   <form id="opportunityForm">
+    <label>Title</label>
+    <input name="title" required>
+    <label>Category</label>
+    <input name="category" required>
+    <label>Description</label>
+    <textarea name="description" required></textarea>
+    <label>Application URL</label>
+    <input name="application_url" type="url">
+    <label>Deadline</label>
+    <input name="deadline" type="date">
+    <label>Publication</label>
+    <select name="status">
+     <option value="draft">Draft</option>
+     <option value="published">Published</option>
+    </select>
+    <button>PUBLISH</button>
+   </form>
+  </div>
+
+  <div class="card">
+   <h3>Create Event</h3>
+   <form id="eventForm">
+    <label>Event Title</label>
+    <input name="title" required>
+    <label>Description</label>
+    <textarea name="description" required></textarea>
+    <label>Venue</label>
+    <input name="venue">
+    <label>Date</label>
+    <input name="event_date" type="datetime-local">
+    <label>Publication</label>
+    <select name="status">
+     <option value="draft">Draft</option>
+     <option value="published">Published</option>
+    </select>
+    <button>SAVE EVENT</button>
+   </form>
+  </div>
+
+  <div class="card">
+   <h3>Announcements</h3>
+   <form id="announcementForm">
+    <label>Title</label>
+    <input name="title" required>
+    <label>Message</label>
+    <textarea name="body" required></textarea>
+    <label>Publication</label>
+    <select name="status">
+     <option value="draft">Draft</option>
+     <option value="published">Published</option>
+    </select>
+    <button>PUBLISH ANNOUNCEMENT</button>
+   </form>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Manage Content</h3>
+  <div id="adminContent"></div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <h2>KYLCA</h2>
+ <p>One Generation. One Voice. A Better Kaduna.</p>
+ <p>A flagship initiative of Vision Movement.</p>
+ <p>Founder: Yaseer Musa Yuguda</p>
+ <p class="small">Kaduna State, Nigeria</p>
+</footer>
+
+<script>
+
+/* SUPABASE CONFIGURATION
+   Replace these values after creating your project.
+*/
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const configured =
+ SUPABASE_URL.startsWith("https://") &&
+ SUPABASE_KEY.startsWith("sb_publishable_");
+
+const db = configured
+ ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)
+ : null;
+
+let currentUser = null;
+let isFounder = false;
+
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function notify(message,error=false){
+ const el=document.getElementById("message");
+ el.textContent=message;
+ el.style.background=error?"#fce8e8":"#e5f1e7";
+ el.style.color=error?"#a00":"#174b38";
+ el.classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function formData(form){
+ return Object.fromEntries(new FormData(form).entries());
+}
+
+function check(error){
+ if(error)throw error;
+}
+
+function clear(el){
+ el.replaceChildren();
+}
+
+function addCard(parent,title,description){
+ const d=document.createElement("div");
+ d.className="card";
+ const h=document.createElement("h3");
+ h.textContent=title;
+ const p=document.createElement("p");
+ p.textContent=description||"";
+ d.append(h,p);
+ parent.append(d);
+ return d;
+}
+
+function addButton(parent,label,callback){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=callback;
+ parent.append(b);
+}
+
+async function requireDB(){
+ if(!db)throw new Error("Please configure your Supabase project first.");
+}
+
+async function register(e){
+ e.preventDefault();
+ try{
+  await requireDB();
+  const f=formData(e.target);
+  const {data,error}=await db.auth.signUp({
+   email:f.email,
+   password:f.password,
+   options:{
+    data:{
+     full_name:f.name,
+     phone:f.phone,
+     lga:f.lga,
+     interest:f.interest
+    }
+   }
+  });
+  check(error);
+  e.target.reset();
+  notify(data.session
+   ?"Application submitted. Await founder approval."
+   :"Registration received. Verify your email before logging in.");
+ }catch(err){notify(err.message,true);}
+}
+
+async function login(e){
+ e.preventDefault();
+ try{
+  await requireDB();
+  const f=formData(e.target);
+  const {error}=await db.auth.signInWithPassword({
+   email:f.email,password:f.password
+  });
+  check(error);
+  e.target.reset();
+  await refreshSession();
+  notify("Login successful.");
+ }catch(err){notify(err.message,true);}
+}
+
+async function resetPassword(){
+ const email=prompt("Enter your registered email:");
+ if(!email)return;
+ try{
+  await requireDB();
+  const {error}=await db.auth.resetPasswordForEmail(email,{
+   redirectTo:location.origin+location.pathname
+  });
+  check(error);
+  notify("Password reset instructions requested.");
+ }catch(err){notify(err.message,true);}
+}
+
+async function signOut(){
+ if(db)await db.auth.signOut();
+ currentUser=null;
+ isFounder=false;
+ await refreshSession();
+ notify("You have logged out.");
+}
+
+async function checkFounder(){
+ const {data,error}=await db.rpc("is_founder");
+ if(error)throw error;
+ return data===true;
+}
+
+async function refreshSession(){
+ document.getElementById("member").classList.add("hidden");
+ document.getElementById("founder").classList.add("hidden");
+ currentUser=null;
+ isFounder=false;
+ if(!db)return;
+
+ const {data}=await db.auth.getSession();
+ currentUser=data.session?.user||null;
+ if(!currentUser)return;
+
+ const {data:p,error}=await db.from("profiles")
+  .select("*").eq("id",currentUser.id).single();
+ check(error);
+
+ isFounder=await checkFounder();
+
+ if(isFounder){
+  document.getElementById("founder").classList.remove("hidden");
+  await loadAdmin();
+ }else{
+  document.getElementById("member").classList.remove("hidden");
+  showMember(p);
+ }
+}
+
+function showMember(p){
+ const target=document.getElementById("memberInfo");
+ clear(target);
+
+ const h=document.createElement("h3");
+ h.textContent="Welcome, "+p.full_name;
+ target.append(h);
+
+ const status=document.createElement("p");
+ status.className="notice";
+
+ if(p.membership_status==="approved"){
+  status.textContent="Approved member. Membership ID: "+(p.membership_number||"Pending ID assignment");
+ }else{
+  status.textContent="Your application is awaiting founder approval. Current status: "+p.membership_status;
+ }
+ target.append(status);
+
+ document.getElementById("reportForm").classList.toggle("hidden",p.membership_status!=="approved");
+ document.getElementById("ideaForm").classList.toggle("hidden",p.membership_status!=="approved");
+}
+
+async function submitReport(e){
+ e.preventDefault();
+ try{
+  const {error}=await db.from("community_reports").insert({
+   ...formData(e.target),user_id:currentUser.id
+  });
+  check(error);
+  e.target.reset();
+  notify("Community report submitted.");
+ }catch(err){notify(err.message,true);}
+}
+
+async function submitIdea(e){
+ e.preventDefault();
+ try{
+  const {error}=await db.from("youth_ideas").insert({
+   ...formData(e.target),user_id:currentUser.id
+  });
+  check(error);
+  e.target.reset();
+  notify("Youth idea submitted.");
+ }catch(err){notify(err.message,true);}
+}
+
+function renderPublic(id,rows,type){
+ const parent=document.getElementById(id);
+ clear(parent);
+ if(!rows.length){
+  parent.textContent="No published content at the moment.";
+  return;
+ }
+ rows.forEach(x=>{
+  const d=addCard(parent,x.title,x.description||x.body);
+  if(type==="event"){
+   const p=document.createElement("p");
+   p.textContent=(x.venue||"Venue to be announced")+" | "+(x.event_date||"Date to be announced");
+   d.append(p);
+  }
+  if(type==="opportunity"){
+   if(x.deadline){
+    const p=document.createElement("p");
+    p.textContent="Deadline: "+x.deadline;
+    d.append(p);
+   }
+   if(x.application_url){
+    try{
+     const u=new URL(x.application_url);
+     if(u.protocol==="https:"){
+      const a=document.createElement("a");
+      a.href=u.href;
+      a.target="_blank";
+      a.rel="noopener noreferrer";
+      a.textContent="Apply officially";
+      d.append(a);
+     }
+    }catch{}
+   }
+  }
+ });
+}
+
+async function loadPublic(){
+ if(!db)return;
+ try{
+  const [o,v,a]=await Promise.all([
+   db.from("opportunities").select("*").eq("status","published").order("created_at",{ascending:false}),
+   db.from("events").select("*").eq("status","published").order("event_date",{ascending:true}),
+   db.from("announcements").select("*").eq("status","published").order("created_at",{ascending:false})
+  ]);
+  check(o.error);check(v.error);check(a.error);
+  renderPublic("opportunityList",o.data,"opportunity");
+  renderPublic("eventList",v.data,"event");
+  renderPublic("announcementList",a.data,"announcement");
+ }catch(err){notify(err.message,true);}
+}
+
+async function loadAdmin(){
+ if(!isFounder)return;
+ try{
+  const [m,r,i,o,v,a]=await Promise.all([
+   db.from("profiles").select("*").order("created_at",{ascending:false}),
+   db.from("community_reports").select("*").order("created_at",{ascending:false}),
+   db.from("youth_ideas").select("*").order("created_at",{ascending:false}),
+   db.from("opportunities").select("*").order("created_at",{ascending:false}),
+   db.from("events").select("*").order("created_at",{ascending:false}),
+   db.from("announcements").select("*").order("created_at",{ascending:false})
+  ]);
+
+  [m,r,i,o,v,a].forEach(x=>check(x.error));
+
+  document.getElementById("totalMembers").textContent=m.data.length;
+  document.getElementById("pendingMembers").textContent=m.data.filter(x=>x.membership_status==="pending").length;
+  document.getElementById("totalReports").textContent=r.data.length;
+  document.getElementById("totalIdeas").textContent=i.data.length;
+
+  renderMembers(m.data);
+  renderReports(r.data);
+  renderIdeas(i.data);
+  renderContent(o.data,v.data,a.data);
+ }catch(err){notify(err.message,true);}
+}
+
+function renderMembers(rows){
+ const parent=document.getElementById("adminMembers");
+ clear(parent);
+
+ rows.forEach(x=>{
+  const d=addCard(parent,x.full_name,x.lga+" | "+x.membership_status);
+  addButton(d,"Approve",()=>updateMember(x.id,"approved"));
+  addButton(d,"Reject",()=>updateMember(x.id,"rejected"));
+  addButton(d,"Suspend",()=>updateMember(x.id,"suspended"));
+ });
+ if(!rows.length)parent.textContent="No applications.";
+}
+
+async function updateMember(id,status){
+ try{
+  if(!isFounder)throw new Error("Founder access required.");
+  const {error}=await db.from("profiles")
+   .update({membership_status:status}).eq("id",id);
+  check(error);
+  notify("Membership status updated.");
+  await loadAdmin();
+ }catch(err){notify(err.message,true);}
+}
+
+function renderReports(rows){
+ const parent=document.getElementById("adminReports");
+ clear(parent);
+ rows.forEach(x=>{
+  const d=addCard(parent,x.community+" - "+x.category,x.lga+" | "+x.description);
+  const s=document.createElement("select");
+  ["received","reviewing","actioned","closed"].forEach(v=>{
+   const o=document.createElement("option");
+   o.value=v;o.textContent=v;
+   if(v===x.status)o.selected=true;
+   s.append(o);
+  });
+  s.onchange=async()=>{
+   const {error}=await db.from("community_reports").update({status:s.value}).eq("id",x.id);
+   if(error)notify(error.message,true);
+   else notify("Report updated.");
+  };
+  d.append(s);
+ });
+}
+
+function renderIdeas(rows){
+ const parent=document.getElementById("adminIdeas");
+ clear(parent);
+ rows.forEach(x=>{
+  const d=addCard(parent,x.title,x.area+" | "+x.description);
+  const s=document.createElement("select");
+  ["submitted","reviewing","accepted","declined"].forEach(v=>{
+   const o=document.createElement("option");
+   o.value=v;o.textContent=v;
+   if(v===x.status)o.selected=true;
+   s.append(o);
+  });
+  s.onchange=async()=>{
+   const {error}=await db.from("youth_ideas").update({status:s.value}).eq("id",x.id);
+   if(error)notify(error.message,true);
+   else notify("Idea updated.");
+  };
+  d.append(s);
+ });
+}
+
+function renderContent(o,v,a){
+ const parent=document.getElementById("adminContent");
+ clear(parent);
+
+ [["Opportunity",o,"opportunities"],
+  ["Event",v,"events"],
+  ["Announcement",a,"announcements"]].forEach(([label,rows,table])=>{
+  rows.forEach(x=>{
+   const d=addCard(parent,label+": "+x.title,x.status);
+   addButton(d,"Delete",async()=>{
+    if(!confirm("Delete this content?"))return;
+    const {error}=await db.from(table).delete().eq("id",x.id);
+    if(error)notify(error.message,true);
+    else{
+     notify("Content deleted.");
+     await loadAdmin();
+     await loadPublic();
+    }
+   });
+  });
+ });
+}
+
+function addContent(form,table){
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  try{
+   if(!isFounder)throw new Error("Founder access required.");
+   const values=formData(form);
+   if(table==="events"&&!values.event_date)values.event_date=null;
+   if(table==="opportunities"&&!values.deadline)values.deadline=null;
+
+   const {error}=await db.from(table).insert(values);
+   check(error);
+   form.reset();
+   notify("Content published successfully.");
+   await loadAdmin();
+   await loadPublic();
+  }catch(err){notify(err.message,true);}
+ });
+}
+
+function openFounder(){
+ if(!currentUser){
+  go("login");
+  notify("Please log in first.");
+  return;
+ }
+ if(!isFounder){
+  notify("Founder access only.",true);
+  return;
+ }
+ go("founder");
+}
+
+document.getElementById("registerForm").addEventListener("submit",register);
+document.getElementById("loginForm").addEventListener("submit",login);
+document.getElementById("reportForm").addEventListener("submit",submitReport);
+document.getElementById("ideaForm").addEventListener("submit",submitIdea);
+
+addContent(document.getElementById("opportunityForm"),"opportunities");
+addContent(document.getElementById("eventForm"),"events");
+addContent(document.getElementById("announcementForm"),"announcements");
+
+async function start(){
+ if(!configured){
+  notify("Website created. Supabase configuration is required to activate membership features.",true);
+  return;
+ }
+ await loadPublic();
+ await refreshSession();
+ db.auth.onAuthStateChange(()=>{
+  setTimeout(refreshSession,0);
+ });
+}
+
+start();
+
+</script>
+</body>
+</html>
